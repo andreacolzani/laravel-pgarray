@@ -289,7 +289,7 @@ Post::whereKey($id)->pgArrayPrepend('tags', 'breaking');
 
 The package supports:
 
-- **PHP** 8.3, 8.4 and 8.5
+- **PHP** 8.3, 8.4, 8.5 and 8.6
 - **Laravel** 12 and 13
 - **PostgreSQL** 15, 16, 17 and 18
 

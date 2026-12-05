@@ -7,7 +7,7 @@ Guidance for AI coding agents working on `andreacolzani/laravel-pgarray`. It rec
 - Package `andreacolzani/laravel-pgarray`, namespace `AndreaColzani\PgArray`, MIT license, based on `spatie/package-skeleton-laravel` (`spatie/laravel-package-tools`).
 - Goal: complete, idiomatic support for PostgreSQL arrays in Laravel: Eloquent casts, a `pgArray()` migration column type and query builder macros for the array operators.
 - It is a public portfolio project: API naming, PHPDoc, tests, PHPStan and overall quality matter.
-- Supported versions: PHP 8.3 / 8.4 / 8.5, Laravel 12 / 13, PostgreSQL 15–18. Optional extensions: PostGIS 3.5 / 3.6, pgvector.
+- Supported versions: PHP 8.3 / 8.4 / 8.5 / 8.6, Laravel 12 / 13, PostgreSQL 15–18. Optional extensions: PostGIS 3.5 / 3.6, pgvector.
 - Runtime dependencies: `illuminate/{container,contracts,database,support}` `^12.0||^13.0`, `ramsey/uuid` `^4.7`, `symfony/uid` `^7.2||^8.0`, `spatie/laravel-package-tools`.
 
 ### Documentation map
@@ -200,8 +200,8 @@ Integration test notes:
 
 ## CI
 
-- `run-tests.yml`: `test` job (Ubuntu + Windows × PHP 8.3–8.5 × Laravel 12 / 13 × lowest / stable, `--exclude-group=pgsql`) and `integration` job (`postgis/postgis` images + pgvector: PostgreSQL 18 across the whole PHP / Laravel matrix, plus one combination each for 15, 16, 17). `fail-fast` stays enabled.
+- `run-tests.yml`: `test` job (Ubuntu + Windows × PHP 8.3–8.6 × Laravel 12 / 13 × lowest / stable, `--exclude-group=pgsql`) and `integration` job (`postgis/postgis` images + pgvector: PostgreSQL 18 across the whole PHP / Laravel matrix, plus one combination each for 15, 16, 17). `fail-fast` stays enabled.
 - The next PHP release runs as an experimental combination (`continue-on-error`, `--ignore-platform-req=php+`, `display_errors=Off, log_errors=Off` so third-party deprecations don't make tests risky).
-- `phpstan.yml` on PHP 8.5; `fix-php-code-style-issues.yml` auto-commits Pint fixes on branches (skipped on `main`); `update-changelog.yml` updates `CHANGELOG.md` on release.
+- `phpstan.yml` on PHP 8.6; `fix-php-code-style-issues.yml` auto-commits Pint fixes on branches (skipped on `main`); `update-changelog.yml` updates `CHANGELOG.md` on release.
 - Dependabot must not use `versioning-strategy: widen`: widen constraints by hand.
 - Files that should not ship in the Composer dist are listed as `export-ignore` in `.gitattributes`.
